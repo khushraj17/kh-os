@@ -197,6 +197,7 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
         windows={windows}
         setWindows={setWindows}
         dockRefs={dockRefs}
+        onOpenApp={openApp}
         />
 
       <MenuBar 

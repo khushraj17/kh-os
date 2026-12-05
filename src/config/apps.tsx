@@ -5,14 +5,16 @@ import About from "../apps/About/About";
 export type AppDefinition = {
   id: string;
   title: string;
-  content: ReactNode;
+  content:
+    | ReactNode
+    | ((props: { onOpenApp: (id: string) => void }) => ReactNode);
 };
 
 export const apps: AppDefinition[] = [
   {
     id: "about",
     title: "About Me",
-    content: <About />,
+    content: ({ onOpenApp }) => <About onOpenApp={onOpenApp} />,
   },
   {
     id: "projects",

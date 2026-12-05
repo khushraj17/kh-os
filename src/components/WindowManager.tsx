@@ -7,10 +7,11 @@ type WindowManagerProps = {
   windows: AppWindow[];
   setWindows: Dispatch<SetStateAction<AppWindow[]>>;
   dockRefs: RefObject<Record<string, HTMLButtonElement | null>>;
+  onOpenApp: (id: string) => void;
 };
 
 
-function WindowManager({ windows, setWindows, dockRefs }: WindowManagerProps) {
+function WindowManager({ windows, setWindows, dockRefs, onOpenApp, }: WindowManagerProps) {
 
 
   const focusWindow = (id: string) => {
@@ -94,7 +95,9 @@ const toggleMaximize = (id: string) => {
                     )
                 }
        >
-          {app.content}
+          {typeof app.content === "function"
+            ? app.content({ onOpenApp })
+            : app.content}
         </Window>
       );
     })}
