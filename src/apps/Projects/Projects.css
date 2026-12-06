@@ -1,0 +1,600 @@
+
+
+.projects-container {
+  --project-bg: #050606;
+  --project-surface: #111414;
+  --project-accent: #C8FF00;
+  --project-muted: #A3A69F;
+  --project-text: #F5F3EF;
+  --project-card-text: #F5F3EF;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 28px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  color: var(--project-text);
+  background: transparent;
+
+  font-family: "Space Grotesk", sans-serif;
+}
+
+
+/* Header */
+.projects-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+.projects-eyebrow {
+  color: #C8FF00;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.projects-header h1 {
+  margin: 6px 0;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(16px, 2.5vw, 25px);
+  letter-spacing: 2px;
+}
+
+.projects-header p {
+  margin: 0;
+  color: #A3A69F;
+  font-size: 11px;
+}
+
+.projects-count {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.projects-count span {
+  color: #C8FF00;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.projects-count small {
+  color: #8C9188;
+  font-size: 11px;
+}
+
+/* 3D carousel */
+.projects-carousel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  margin-top: 12px;
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transform-style: preserve-3d;
+}
+
+/* Project cards */
+.carousel-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(58%, 360px);
+  height: 78%;
+  max-height: 340px;
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    #111414 0%,
+    #0B1010 55%,
+    #050606 100%
+  );
+
+  color: #F5F3EF;
+  /* border: 1px solid rgba(200, 255, 0, 0.22); */
+  transform-style: preserve-3d;
+  transform-origin: center center;
+
+  color: var(--project-card-text);
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+
+/* Center card */
+.carousel-card.active {
+  opacity: 1;
+  z-index: 3;
+  transform: translate(-50%, -50%) translateZ(50px) scale(1);
+  filter: none;
+
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(200, 255, 0, 0.10);
+}
+
+/* Right card */
+.carousel-card.next {
+  opacity: 0.65;
+  z-index: 2;
+  cursor: pointer;
+
+  transform:
+    translate(15%, -50%)
+    translateZ(-130px)
+    rotateY(-28deg)
+    scale(0.83);
+
+  filter: brightness(0.7);
+}
+
+/* Left card */
+.carousel-card.previous {
+  opacity: 0.65;
+  z-index: 2;
+  cursor: pointer;
+
+  transform:
+    translate(-115%, -50%)
+    translateZ(-130px)
+    rotateY(28deg)
+    scale(0.83);
+
+  filter: brightness(0.7);
+}
+
+/* Hidden cards */
+.carousel-card.hidden {
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+/* Project visual area */
+
+/* Editorial project preview */
+.carousel-card-visual {
+  position: relative;
+  flex: 1;
+  min-height: 80px;
+  max-height: 42%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 25%,
+      rgba(200, 255, 0, 0.14),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 15% 100%,
+      rgba(200, 255, 0, 0.10),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #182018 0%,
+      #111414 45%,
+      #050606 100%
+    );
+}
+
+.carousel-card-visual > span {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: #A3A69F;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.project-visual-mark {
+  color: rgba(245, 243, 239, 0.10);
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(75px, 13vw, 125px);
+  font-weight: 700;
+}
+
+/* Editorial project details */
+.carousel-card-content {
+  padding: 20px;
+  background: linear-gradient(145deg, #111414 0%, #080A09 100%);
+  color: #F5F3EF;
+}
+
+.project-category {
+  display: inline-block;
+  padding: 5px 9px;
+
+  color: #C8FF00;
+  background: rgba(200, 255, 0, 0.12);
+  border-radius: 3px;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.carousel-card-content h2 {
+  margin: 12px 0 7px;
+  color: #F5F3EF;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(14px, 2vw, 21px);
+  line-height: 1.4;
+}
+
+.carousel-card-content p {
+  margin: 0;
+  color: #B4B6AF;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Technology tags */
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.project-technologies span {
+  padding: 6px 9px;
+
+  color: #F5F3EF;
+  background: rgba(200, 255, 0, 0.08);
+  border: 1px solid rgba(200, 255, 0, 0.28);
+  border-radius: 3px;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+
+
+/* Navigation arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: rgba(5, 6, 6, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: 0.25s ease;
+}
+
+.carousel-arrow:hover {
+  background: #C8FF00;
+  border-color: #C8FF00;
+  box-shadow: 0 0 15px rgba(200, 255, 0, 0.22);
+}
+
+.carousel-arrow.previous {
+  left: 3px;
+}
+
+.carousel-arrow.next {
+  right: 3px;
+}
+
+/* Indicators */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0 2px;
+  flex-shrink: 0;
+}
+
+.carousel-indicators button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+
+  background: #555B52;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.carousel-indicators button.active {
+  width: 24px;
+  background: #C8FF00;
+}
+
+/* Smaller windows */
+@media (max-width: 600px) {
+  .projects-container {
+    padding: 14px;
+  }
+
+  .carousel-card {
+    width: 72%;
+  }
+
+  .carousel-card.next {
+    transform:
+      translate(8%, -50%)
+      translateZ(-120px)
+      rotateY(-25deg)
+      scale(0.8);
+  }
+
+  .carousel-card.previous {
+    transform:
+      translate(-108%, -50%)
+      translateZ(-120px)
+      rotateY(25deg)
+      scale(0.8);
+  }
+
+  .carousel-arrow {
+    width: 29px;
+    height: 29px;
+  }
+
+  .carousel-card-content {
+    padding: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-arrow,
+  .carousel-indicators button {
+    transition: none;
+  }
+}
+
+
+.project-preview-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.carousel-card.active:hover .project-preview-image {
+  transform: scale(1.04);
+}
+
+.carousel-card-visual {
+  overflow: hidden;
+}
+
+
+
+/* Project details backdrop */
+.project-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* Editorial modal */
+.project-modal {
+  width: min(520px, 100%);
+  max-height: 90%;
+  overflow-y: auto;
+
+  color: #F5F3EF;
+  background: #0B1010;
+  border: 1px solid #C8FF00;
+  border-radius: 5px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+
+  animation: project-modal-enter 0.25s ease-out;
+}
+
+.project-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 13px 17px;
+  color: #F5F3EF;
+  background: #050606;
+
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.project-modal-header button {
+  color: #F5F3EF;
+  background: transparent;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.project-modal-image {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: #111414;
+}
+
+.project-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-modal-content {
+  padding: 22px;
+}
+
+.project-modal-content h2 {
+  margin: 12px 0 8px;
+  color: #F5F3EF;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(18px, 3vw, 25px);
+}
+
+.project-modal-content p {
+  color: #B4B6AF;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 17px;
+
+  color: #A3A69F;
+  background: #050606;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@keyframes project-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+
+
+
+/* Forest Noir - Project Information Panel */
+.carousel-card-content {
+  padding: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #111414 0%,
+    #0B1010 60%,
+    #050606 100%
+  );
+
+  color: #F5F3EF;
+}
+
+/* Category badge */
+.project-category {
+  display: inline-block;
+  padding: 5px 10px;
+
+  color: #E5F0C2;
+  background: rgba(200, 255, 0, 0.10);
+
+  border: 1px solid rgba(200, 255, 0, 0.24);
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Project title */
+.carousel-card-content h2 {
+  margin: 12px 0 8px;
+
+  color: #F5F3EF;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(14px, 2vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+/* Description */
+.carousel-card-content p {
+  margin: 0;
+
+  color: #C9CBC4;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Technology tags */
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.project-technologies span {
+  padding: 6px 9px;
+
+  color: #E5F0C2;
+  background: rgba(200, 255, 0, 0.07);
+
+  border: 1px solid rgba(200, 255, 0, 0.16);
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}

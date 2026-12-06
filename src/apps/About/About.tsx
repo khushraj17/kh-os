@@ -103,6 +103,11 @@ function About({ onOpenApp }: AboutProps) {
       </div>
 
       {activeContent && (
+        <>
+        <div
+            className="identity-popup-backdrop"
+            onClick={() => setActiveTopic(null)}
+          />
         <div className="identity-popup">
           <div className="identity-popup-header">
             <span>{activeContent.title}</span>
@@ -119,6 +124,7 @@ function About({ onOpenApp }: AboutProps) {
             <p>{activeContent.description}</p>
           </div>
         </div>
+        </>
       )}
     </div>
   );

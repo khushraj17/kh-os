@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import About from "../apps/About/About";
-
+import Projects from "../apps/Projects/Projects";
 
 export type AppDefinition = {
   id: string;
@@ -19,12 +19,7 @@ export const apps: AppDefinition[] = [
   {
     id: "projects",
     title: "Projects",
-    content: (
-      <>
-        <h1>Projects</h1>
-        <p>My software and AI projects will be displayed here.</p>
-      </>
-    ),
+    content: <Projects />,
   },
   {
     id: "skills",

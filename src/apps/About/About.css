@@ -219,6 +219,8 @@
 }
 
 .collaborate-button:hover {
+  
+  transform: translateY(-8px) scale(1.06);
   background: #a91f2c;
   border-color: #ff5361;
   box-shadow: 0 0 22px rgba(255, 50, 65, 0.4);
@@ -294,22 +296,28 @@
   animation: floating 4s ease-in-out infinite;
 
   transition:
+    transform 0.25s ease,
     background 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
+
+  animation: floating 4s ease-in-out infinite;
 }
 
 .identity-button svg {
-  color: #ff7770;
-  width: 25px;
-  height: 25px;
+  color: #ff8b85;
+  width: 20px;
+  height: 20px;
+  padding-top: 3px;
 }
 
 .identity-button span {
   text-align: center;
+  padding-bottom: 3px;
 }
 
 .identity-button:hover {
+  transform: translateY(-8px) scale(1.06);
   background: rgba(130, 25, 30, 0.95);
   border-color: #ff7770;
   box-shadow: 0 0 25px rgba(255, 60, 65, 0.3);
@@ -329,14 +337,14 @@
 }
 
 .identity-button.drives {
-  bottom: 8%;
-  left: 38%;
+  bottom: 38%;
+  left: 28%;
   animation-delay: 1.8s;
 }
 
 .identity-button.beyond {
-  bottom: 8%;
-  right: 38%;
+  bottom: 38%;
+  right: 28%;
   animation-delay: 2.5s;
 }
 
@@ -500,3 +508,87 @@
     animation: none;
   }
 }
+
+
+.identity-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  background: rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+
+
+
+
+
+
+
+/* Responsive About window */
+.about-canvas {
+  container-type: size;
+}
+
+/* Responsive name */
+.about-identity h1 {
+  font-size: clamp(14px, 3.2cqw, 30px);
+  letter-spacing: clamp(1px, 0.4cqw, 4px);
+}
+
+.about-identity p {
+  font-size: clamp(7px, 1.1cqw, 11px);
+}
+
+
+/* Responsive popup */
+.identity-popup {
+  width: min(360px, 85%);
+  max-height: 85%;
+  overflow-y: auto;
+}
+
+.identity-popup-content p {
+  font-size: clamp(11px, 1.3cqw, 13px);
+}
+
+
+
+/* 
+.floating-app.projects {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+  animation: floating 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.floating-app.projects svg,
+.floating-app.projects span {
+  position: relative;
+  z-index: 2;
+}
+
+.floating-app.projects::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.floating-app.projects:hover {
+  transform: translateY(-10px);
+}
+
+.floating-app.projects:hover::after {
+  transform: translateX(120%);
+} */
