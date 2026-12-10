@@ -16,14 +16,17 @@ const desktopItems = [
   { id: "wallpaper", label: "Wallpaper", type: "wallpaper" as const },
 ];
 
-const defaultIconPositions = {
+const getDefaultIconPositions = () => ({
   about: { x: 30, y: 30 },
   projects: { x: 140, y: 30 },
   skills: { x: 250, y: 30 },
   resume: { x: 30, y: 140 },
   contact: { x: 140, y: 140 },
-  wallpaper: { x: 1050, y: 30 },
-};
+  wallpaper: {
+    x: Math.max(30, window.innerWidth - 120),
+    y: 30,
+  },
+});
 
 
 function isColliding(
@@ -47,19 +50,37 @@ type DesktopProps = {
 
 function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
   
+    
+
 
     const [selectedWallpaper, setSelectedWallpaper] = useState<string | null>(null);
     const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
     const [iconPositions, setIconPositions] = useState<
-        Record<string, { x: number; y: number }>
-        >({
-        about: { x: 30, y: 30 },
-        projects: { x: 140, y: 30 },
-        skills: { x: 250, y: 30 },
-        resume: { x: 30, y: 140 },
-        contact: { x: 140, y: 140 },
-        wallpaper: { x: 1050, y: 30 },
+      Record<string, { x: number; y: number }>
+    >(() => getDefaultIconPositions());
+
+    useEffect(() => {
+      const handleResize = () => {
+        setIconPositions((current) => {
+          const maxX = window.innerWidth - 90;
+          const maxY = window.innerHeight - 32 - 90;
+
+          return Object.fromEntries(
+            Object.entries(current).map(([id, position]) => [
+              id,
+              {
+                x: Math.max(0, Math.min(position.x, maxX)),
+                y: Math.max(0, Math.min(position.y, maxY)),
+              },
+            ])
+          ) as Record<string, { x: number; y: number }>;
         });
+      };
+
+  window.addEventListener("resize", handleResize);
+
+  return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
     
     
@@ -258,7 +279,7 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
     <div className="context-divider" />
 
     <button onClick={() => {
-        setIconPositions(defaultIconPositions);
+        setIconPositions(getDefaultIconPositions());
         setContextMenu(null);
     }}>
       Rearrange Icons

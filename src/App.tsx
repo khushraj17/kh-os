@@ -5,6 +5,17 @@ import "./App.css";
 
 function App() {
 
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const enterFullscreen = async () => {
+    try {
+      await document.documentElement.requestFullscreen();
+      setIsFullscreen(true);
+    } catch (error) {
+      console.error("Fullscreen request failed:", error);
+    }
+  };
+
   const [skipRecommendation, setSkipRecommendation] = useState(false);
 
   const [isGuideOpen, setIsGuideOpen] = useState(
@@ -15,7 +26,13 @@ function App() {
     () => window.matchMedia("(max-width: 768px)").matches
   );
 
-  const handleEnter = () => {
+  const handleEnter = async () => {
+    try {
+      await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.error("Fullscreen request failed:", error);
+    }
+
     localStorage.setItem("khos-onboarding-complete", "true");
     setIsGuideOpen(false);
   };
