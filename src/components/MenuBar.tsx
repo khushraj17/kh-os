@@ -3,9 +3,9 @@ import "./Menubar.css";
 
 import { useEffect, useState, type RefObject } from "react";
 import {
-  Wifi,
-  BatteryFull,
-  Volume2,
+  // Wifi,
+  // BatteryFull,
+  // Volume2,
   ChevronDown,
   Maximize2,
   Minimize2,
@@ -122,9 +122,11 @@ function MenuBar({
             <Maximize2 size={14} />
           )}
         </button>
-        <Wifi size={14} />
+
+        {/* <Wifi size={14} />
         <Volume2 size={14} />
-        <BatteryFull size={16} />
+        <BatteryFull size={16} /> */}
+        
         <span className="menu-date">{date}</span>
         <span className="menu-time">{time}</span>
       </div>
