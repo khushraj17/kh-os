@@ -1,7 +1,14 @@
 import "./window.css"
 import { animateGenie } from "../utils/windowAnimation";
 
-import { useState, useRef, type ReactNode, useEffect } from "react";
+import {
+  useState,
+  useRef,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+} from "react";
+
 import { X, Minus, Square } from "lucide-react";
 
 type WindowProps = {
@@ -49,7 +56,8 @@ function Window({
 
   const previousMinimized = useRef(minimized);
 
-useEffect(() => {
+
+useLayoutEffect(() => {
   if (
     previousMinimized.current &&
     !minimized &&
@@ -75,7 +83,7 @@ useEffect(() => {
         width: dockRect.width,
         height: dockRect.height,
       },
-      true // reverse animation
+      true
     );
 
     animation.finished
@@ -89,6 +97,7 @@ useEffect(() => {
   previousMinimized.current = minimized;
 }, [minimized, dockElement]);
 
+
 useEffect(() => {
   if (!maximized && previousPosition.current) {
     setPosition(previousPosition.current);
@@ -97,6 +106,7 @@ useEffect(() => {
 
 
   const handleMinimize = async () => {
+
   if (!windowRef.current || !dockElement) {
     onMinimize();
     return;
@@ -104,6 +114,8 @@ useEffect(() => {
 
   const windowRect = windowRef.current.getBoundingClientRect();
   const dockRect = dockElement.getBoundingClientRect();
+  
+  setIsAnimating(true);
 
   const animation = animateGenie(
     windowRef.current,
@@ -121,16 +133,15 @@ useEffect(() => {
     }
   );
 
-  setIsAnimating(true);
-
   try {
     await animation.finished;
   } catch {
     // Animation may be cancelled
+  } finally {
+    animation.cancel();
+    onMinimize();
+    setIsAnimating(false);
   }
-
-  onMinimize();
-  setIsAnimating(false);
 };
 
   const handleToggleMaximize = () => {
