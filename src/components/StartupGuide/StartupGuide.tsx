@@ -4,7 +4,7 @@ import {
   Monitor,
   MousePointerClick,
   AppWindow,
-  PanelBottom,
+  // PanelBottom,
   X,
 } from "lucide-react";
 
@@ -60,7 +60,7 @@ function StartupGuide({
       ) : (
         <div className="startup-dialog welcome-dialog">
           <div className="startup-titlebar">
-            <span>KH//OS — First Startup</span>
+            <span>KH//OS</span>
 
             <button onClick={onClose}>
               <X size={16} />
@@ -68,40 +68,51 @@ function StartupGuide({
           </div>
 
           <div className="welcome-content">
-            <span className="startup-label">SYSTEM INITIALIZED</span>
+            {/* <span className="startup-label">SYSTEM INITIALIZED</span> */}
 
             <h1>Welcome to KH//OS</h1>
 
             <p className="welcome-description">
-              Your personal interactive desktop environment.
               Explore my profile, projects, skills, and developer journey.
             </p>
 
-            <div className="guide-items">
-              <div className="guide-item">
-                <MousePointerClick />
-                <div>
-                  <h3>Open Applications</h3>
-                  <p>Double-click desktop icons to launch applications.</p>
-                </div>
-              </div>
+          
+<div className="guide-items">
 
-              <div className="guide-item">
-                <AppWindow />
-                <div>
-                  <h3>Manage Windows</h3>
-                  <p>Move, minimize, maximize, and close windows.</p>
-                </div>
-              </div>
+  <div className="guide-item">
+    <MousePointerClick />
+    <div>
+      <h3>Open Apps</h3>
+      <p>Double-click desktop icons to open applications.</p>
+    </div>
+  </div>
 
-              <div className="guide-item">
-                <PanelBottom />
-                <div>
-                  <h3>Explore the Dock</h3>
-                  <p>Use the Dock to launch and switch between apps.</p>
-                </div>
-              </div>
-            </div>
+  <div className="guide-item">
+    <AppWindow />
+    <div>
+      <h3>Manage Windows</h3>
+      <p>Drag to move, resize, minimize or maximize windows.</p>
+    </div>
+  </div>
+
+  {/* <div className="guide-item">
+    <PanelBottom />
+    <div>
+      <h3>Use the Dock</h3>
+      <p>Quickly open apps and switch between windows.</p>
+    </div>
+  </div> */}
+
+  <div className="guide-item">
+    <Monitor />
+    <div>
+      <h3>Fullscreen & Help</h3>
+      <p>Use the MenuBar for fullscreen and Help to reopen this guide.</p>
+    </div>
+  </div>
+
+</div>
+
 
             <button className="enter-button" onClick={onEnter}>
               ENTER KH//OS
