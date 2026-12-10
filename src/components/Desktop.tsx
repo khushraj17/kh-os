@@ -13,6 +13,7 @@ const desktopItems = [
   { id: "skills", label: "Skills", type: "folder" as const },
   { id: "resume", label: "Resume", type: "file" as const },
   { id: "contact", label: "Contact", type: "folder" as const },
+  { id: "wallpaper", label: "Wallpaper", type: "wallpaper" as const },
 ];
 
 const defaultIconPositions = {
@@ -21,6 +22,7 @@ const defaultIconPositions = {
   skills: { x: 250, y: 30 },
   resume: { x: 30, y: 140 },
   contact: { x: 140, y: 140 },
+  wallpaper: { x: 1050, y: 30 },
 };
 
 
@@ -45,6 +47,8 @@ type DesktopProps = {
 
 function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
   
+
+    const [selectedWallpaper, setSelectedWallpaper] = useState<string | null>(null);
     const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
     const [iconPositions, setIconPositions] = useState<
         Record<string, { x: number; y: number }>
@@ -54,6 +58,7 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
         skills: { x: 250, y: 30 },
         resume: { x: 30, y: 140 },
         contact: { x: 140, y: 140 },
+        wallpaper: { x: 1050, y: 30 },
         });
 
     
@@ -152,7 +157,14 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
         });
         }}
     >
-      <div className="wallpaper"></div>
+      <div
+          className="wallpaper"
+          style={
+            selectedWallpaper
+              ? { backgroundImage: `url("${selectedWallpaper}")` }
+              : undefined
+          }
+        />
       <div className="desktop-overlay"></div>
 
       <div className={`desktop-icons ${isRefreshing ? "refreshing" : ""}`}
@@ -198,6 +210,8 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
         setWindows={setWindows}
         dockRefs={dockRefs}
         onOpenApp={openApp}
+        onSelectWallpaper={setSelectedWallpaper}
+        selectedWallpaper={selectedWallpaper}
         />
 
       <MenuBar 

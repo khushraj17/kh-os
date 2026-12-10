@@ -8,10 +8,19 @@ type WindowManagerProps = {
   setWindows: Dispatch<SetStateAction<AppWindow[]>>;
   dockRefs: RefObject<Record<string, HTMLButtonElement | null>>;
   onOpenApp: (id: string) => void;
+  onSelectWallpaper: (path: string) => void;
+  selectedWallpaper: string | null;
 };
 
 
-function WindowManager({ windows, setWindows, dockRefs, onOpenApp, }: WindowManagerProps) {
+function WindowManager({ 
+  windows, 
+  setWindows, 
+  dockRefs, 
+  onOpenApp,
+  onSelectWallpaper,
+  selectedWallpaper,
+ }: WindowManagerProps) {
 
 
   const focusWindow = (id: string) => {
@@ -96,8 +105,13 @@ const toggleMaximize = (id: string) => {
                 }
        >
           {typeof app.content === "function"
-            ? app.content({ onOpenApp })
+            ? app.content({
+                onOpenApp,
+                onSelectWallpaper,
+                selectedWallpaper,
+              })
             : app.content}
+            
         </Window>
       );
     })}

@@ -1,10 +1,10 @@
-import { Folder, FileText } from "lucide-react";
+import { Folder, FileText, Wallpaper } from "lucide-react";
 import { useRef } from "react";
 
 
 type DesktopIconProps = {
   label: string;
-  type: "folder" | "file" ;
+  type: "folder" | "file" | "wallpaper" ;
   selected: boolean;
   onClick: () => void;
   onDoubleClick : ()=> void;
@@ -98,7 +98,12 @@ function DesktopIcon({
             event.currentTarget.releasePointerCapture(event.pointerId);
         }
         };
-  const Icon = type === "folder" ? Folder : FileText ;
+  const Icon =
+        type === "folder"
+          ? Folder
+          : type === "file"
+          ? FileText
+          : Wallpaper;
 
   return (
     <div
