@@ -12,6 +12,8 @@ const wallpapers = [
   { id: "wallpaper-3", path: "/wallpapers/wallpaper-3.jpg" },
   { id: "wallpaper-4", path: "/wallpapers/wallpaper-4.jpg" },
   { id: "wallpaper-5", path: "/wallpapers/wallpaper-5.jpg" },
+  { id: "wallpaper-6", path: "/wallpapers/wallpaper-6.jpg" },
+
 ];
 
 function WallpaperGallery({
