@@ -5,17 +5,6 @@ import "./App.css";
 
 function App() {
 
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  const enterFullscreen = async () => {
-    try {
-      await document.documentElement.requestFullscreen();
-      setIsFullscreen(true);
-    } catch (error) {
-      console.error("Fullscreen request failed:", error);
-    }
-  };
-
   const [skipRecommendation, setSkipRecommendation] = useState(false);
 
   const [isGuideOpen, setIsGuideOpen] = useState(

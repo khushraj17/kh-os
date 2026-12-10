@@ -211,3 +211,21 @@
   right: 0;
   left: auto;
 }
+
+
+.fullscreen-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.fullscreen-button:hover {
+  color: #C8FF00;
+  transform: scale(1.1);
+}

@@ -2,7 +2,15 @@
 import "./Menubar.css";
 
 import { useEffect, useState, type RefObject } from "react";
-import { Wifi, BatteryFull, Volume2, ChevronDown } from "lucide-react";
+import {
+  Wifi,
+  BatteryFull,
+  Volume2,
+  ChevronDown,
+  Maximize2,
+  Minimize2,
+} from "lucide-react";
+
 import Dock from "./Dock";
 
 type MenuBarProps = {
@@ -18,6 +26,37 @@ function MenuBar({
 }: MenuBarProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [helpOpen, setHelpOpen] = useState(false);
+
+  const [isFullscreen, setIsFullscreen] = useState(
+    Boolean(document.fullscreenElement)
+  );
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener(
+        "fullscreenchange",
+        handleFullscreenChange
+      );
+    };
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen toggle failed:", error);
+    }
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -71,6 +110,18 @@ function MenuBar({
       </div>
 
       <div className="menu-right">
+        <button
+          className="fullscreen-button"
+          onClick={toggleFullscreen}
+          title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+          aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+        >
+          {isFullscreen ? (
+            <Minimize2 size={14} />
+          ) : (
+            <Maximize2 size={14} />
+          )}
+        </button>
         <Wifi size={14} />
         <Volume2 size={14} />
         <BatteryFull size={16} />
