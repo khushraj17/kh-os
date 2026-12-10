@@ -1,0 +1,104 @@
+.wallpaper-gallery {
+  width: 100%;
+  height: 100%;
+  padding: 16px 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  color: #F5F3EF;
+  background: transparent;
+
+  font-family: "Manrope", sans-serif;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wallpaper-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.wallpaper-gallery-header {
+  margin-bottom: 30px;
+}
+
+.wallpaper-gallery-header span {
+  color: #C8FF00;
+  font-family: "Michroma", sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.wallpaper-gallery-header p {
+  margin-top: 10px;
+  color: #A3A69F;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wallpaper-option {
+  padding: 7px;
+  text-align: left;
+  color: #F5F3EF;
+  background: #101313;
+  border: 1px solid #292E29;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.wallpaper-option:hover {
+  border-color: #C8FF00;
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(200, 255, 0, 0.12);
+}
+
+.wallpaper-option img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.wallpaper-option span {
+  display: block;
+  padding: 10px 4px 5px;
+
+  color: #F5F3EF;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wallpaper-gallery-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #292E29;
+  color: #777D73;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 500px) {
+  .wallpaper-gallery {
+    padding: 15px;
+  }
+
+  .wallpaper-grid {
+    gap: 12px;
+  }
+}
+
+
+.wallpaper-option.active {
+  border: 1px solid #ff0090;
+  box-shadow: 0 2px 18px rgba(255, 0, 119, 0.2);
+}
+
