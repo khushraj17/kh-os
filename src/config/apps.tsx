@@ -1,14 +1,22 @@
 import type { ReactNode } from "react";
 import About from "../apps/About/About";
 import Projects from "../apps/Projects/Projects";
+import WallpaperGallery from "../apps/Wallpaper/WallpaperGallery";
+
 
 export type AppDefinition = {
   id: string;
   title: string;
+
   content:
-    | ReactNode
-    | ((props: { onOpenApp: (id: string) => void }) => ReactNode);
-};
+  | ReactNode
+  | ((props: {
+      onOpenApp: (id: string) => void;
+      onSelectWallpaper: (path: string) => void;
+      selectedWallpaper: string | null;
+    }) => ReactNode);
+
+  };
 
 export const apps: AppDefinition[] = [
   {
@@ -21,6 +29,18 @@ export const apps: AppDefinition[] = [
     title: "Projects",
     content: <Projects />,
   },
+
+  {
+    id: "wallpaper",
+    title: "Wallpaper Gallery",
+    content: ({ onSelectWallpaper, selectedWallpaper }) => (
+      <WallpaperGallery
+        onSelectWallpaper={onSelectWallpaper}
+        selectedWallpaper={selectedWallpaper}
+      />
+    ),
+  },
+  
   {
     id: "skills",
     title: "Skills",
