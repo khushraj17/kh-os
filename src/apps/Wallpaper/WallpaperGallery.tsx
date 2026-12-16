@@ -7,10 +7,15 @@ type WallpaperGalleryProps = {
 };
 
 const wallpapers = [
-  { id: "wallpaper-1", path: "/wallpapers/wallpaper-1.jpg" },
-  { id: "wallpaper-2", path: "/wallpapers/wallpaper-2.jpg" },
-  { id: "wallpaper-3", path: "/wallpapers/wallpaper-3.jpg" },
-  { id: "wallpaper-4", path: "/wallpapers/wallpaper-4.jpg" },
+  { id: "wallpaper-7", path: "/wallpapers/1.png" },
+  { id: "wallpaper-7", path: "/wallpapers/2.png" },
+  { id: "wallpaper-7", path: "/wallpapers/3.png" },
+  { id: "wallpaper-7", path: "/wallpapers/4.png" },
+  { id: "wallpaper-7", path: "/wallpapers/5.png" },
+  { id: "wallpaper-7", path: "/wallpapers/6.png" },
+  { id: "wallpaper-7", path: "/wallpapers/7.png" },
+  { id: "wallpaper-7", path: "/wallpapers/8.png" },
+  { id: "wallpaper-7", path: "/wallpapers/desktop_img.png" },
   { id: "wallpaper-5", path: "/wallpapers/wallpaper-5.jpg" },
   { id: "wallpaper-6", path: "/wallpapers/wallpaper-6.jpg" },
 
