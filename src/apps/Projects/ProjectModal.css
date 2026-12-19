@@ -272,3 +272,136 @@
 .project-modal-body::-webkit-scrollbar {
   display: none;
 }
+
+
+@media (max-width: 700px) {
+  .project-modal-backdrop {
+    padding: 12px;
+  }
+
+  .project-modal {
+    width: 100%;
+    max-height: 92%;
+  }
+
+  .project-modal-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .project-modal-preview {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-modal-info h2 {
+    margin-top: 12px;
+    font-size: 26px;
+  }
+
+  .project-modal-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-modal-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Modal closing animation */
+.project-modal-backdrop {
+  transition: opacity 250ms ease;
+}
+
+.project-modal-backdrop:has(.project-modal.closing) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-modal.closing {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+
+/* Close button interaction */
+.project-modal-close {
+  transition: 
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.project-modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Action button interaction */
+.project-modal-actions a {
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.project-modal-actions a:hover {
+  transform: translateY(-2px);
+}
+
+.project-modal-actions a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Technology tags */
+.project-modal-tech-list span {
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.project-modal-tech-list span:hover {
+  color: #c8ff00;
+  border-color: rgba(200, 255, 0, 0.35);
+  background: rgba(200, 255, 0, 0.06);
+}
+
+
+/* Typography refinement */
+.project-modal-info h2 {
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+}
+
+.project-modal-info p {
+  max-width: 460px;
+  letter-spacing: 0.15px;
+}
+
+.project-modal-label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.project-modal-tech-list {
+  gap: 9px;
+  row-gap: 9px;
+}
+
+/* Category refinement */
+.project-modal-category {
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+/* Footer refinement */
+.project-modal-footer {
+  flex-wrap: wrap;
+}

@@ -1,6 +1,8 @@
 
 import { X, ExternalLink } from "lucide-react";
 import "./ProjectModal.css";
+import { useState } from "react";
+
 
 export type Project = {
   id: string;
@@ -19,12 +21,30 @@ type ProjectModalProps = {
 };
 
 function ProjectModal({ project, onClose }: ProjectModalProps) {
+
+  const [isClosing, setIsClosing] = useState(false);
+
+    const handleClose = () => {
+      if (isClosing) return;
+
+      setIsClosing(true);
+      setTimeout(onClose, 250);
+    };
+
+
   return (
-    <div className="project-modal-backdrop" onClick={onClose}>
-      <section
-        className="project-modal"
-        onClick={(event) => event.stopPropagation()}
+    <div
+        className="project-modal-backdrop"
+        onClick={handleClose}
+        role="presentation"
       >
+        <section
+          className={`project-modal ${isClosing ? "closing" : ""}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={(event) => event.stopPropagation()}
+        >
         <header className="project-modal-header">
           <div className="project-modal-brand">
             <span>KH//OS</span>
@@ -33,7 +53,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <button
             className="project-modal-close"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close project details"
           >
             <X size={18} />
@@ -50,7 +70,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.category}
             </span>
 
-            <h2>{project.name}</h2>
+            <h2 id="project-modal-title">{project.name}</h2>
 
             <p>{project.description}</p>
 
