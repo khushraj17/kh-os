@@ -1,48 +1,80 @@
-
+import ProjectModal from "./ProjectModal";
 import { useState } from "react";
 import "./Projects.css";
 import FlexCarousel from "./FlexCarousel";
 
+
 const projects = [
   {
     id: "devtrace",
-    name: "DevTrace",
+    name: "DEVTRACE",
     image: "/projects/devtrace.png",
-    category: "Backend",
-    description: "Developer-focused tooling and backend engineering project.",
-    technologies: ["Python", "FastAPI", "PostgreSQL"],
+    category: "AI / Developer Tools",
+    description:
+      "An AI-powered code intelligence and retrieval system that helps developers understand and search codebases using semantic search, code parsing, embeddings and RAG.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Tree-sitter",
+      "Sentence Transformers",
+      "Groq"
+    ],
+    github: "https://github.com/khushraj17/DevTrace",
+    liveDemo: "https://devtrace-ebon.vercel.app/",
   },
   {
     id: "crop-health",
-    name: "Crop Health Detection",
-    image: "/projects/devtrace.png",
+    name: "CROPSENSE",
+    image: "/projects/CropSense.png",
     category: "AI / ML",
-    description: "An AI-powered system for detecting crop diseases.",
-    technologies: ["Python", "PyTorch", "FastAPI"],
+    description:
+      "An AI-based crop health detection project designed to identify crop diseases from plant images.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "FastAPI"
+    ],
   },
   {
     id: "taskflow",
-    name: "TaskFlow",
-    image: "/projects/devtrace.png",
-    category: "Full Stack",
-    description: "A task management application with authentication and API integration.",
-    technologies: ["React", "FastAPI", "PostgreSQL"],
+    name: "TASKFLOW",
+    image: "/projects/TaskFlow.png",
+    category: "Full Stack Development",
+    description:
+      "A full-stack task management application with a React frontend, FastAPI backend and PostgreSQL database.",
+    technologies: [
+      "React",
+      "Vite",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    github: "https://github.com/khushraj17/Taskflow",
+    liveDemo: "https://taskflow-bay-eight.vercel.app/",
   },
   {
-    id: "deepfake",
-    name: "Deepfake Detection",
-    image: "/projects/devtrace.png",
+    id: "fundus",
+    name: "FUNDUS",
+    image: "/projects/fundus.png",
     category: "AI / ML",
-    description: "A web application for detecting manipulated media.",
-    technologies: ["React", "TensorFlow", "Python"],
+    description:
+      "Project description needs confirmation.",
+    technologies: [],
   },
   {
     id: "census",
-    name: "India Census Dashboard",
-    image: "/projects/devtrace.png",
+    name: "CENSUS",
+    image: "/projects/India_census.png",
     category: "Data Visualization",
-    description: "An interactive dashboard for exploring Indian census data.",
-    technologies: ["Python", "Pandas", "Streamlit", "Plotly"],
+    description:
+      "An interactive India Census dashboard that visualizes demographic data and makes geographical and population insights easier to explore.",
+    technologies: [
+      "Python",
+      "Pandas",
+      "Streamlit",
+      "Plotly"
+    ],
   },
 ];
 
@@ -84,12 +116,11 @@ function Projects() {
         items={carouselItems}
         preset="liquid"
         intro="rise"
-        cardHeight={0.49}
-        gap={16}
+        cardHeight={0.67}
+        gap={10}
         squeeze={0.2}
         focusOnClick
         captions
-        fit="landscape"
         radius={12}
         lensWidth={0.74}
         lensHeight={1.18}
@@ -117,54 +148,13 @@ function Projects() {
       />
       </div>
 
-      {selectedProjectData && (
-        <div
-          className="project-modal-backdrop"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="project-modal"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="project-modal-header">
-              <span>PROJECT DETAILS / KH//OS</span>
-              <button
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-              >
-                ×
-              </button>
-            </div>
+          {selectedProjectData && (
+            <ProjectModal
+              project={selectedProjectData}
+              onClose={() => setSelectedProject(null)}
+            />
+          )}
 
-            <div className="project-modal-image">
-              <img
-                src={selectedProjectData.image}
-                alt={`${selectedProjectData.name} preview`}
-              />
-            </div>
-
-            <div className="project-modal-content">
-              <span className="project-category">
-                {selectedProjectData.category}
-              </span>
-
-              <h2>{selectedProjectData.name}</h2>
-              <p>{selectedProjectData.description}</p>
-
-              <div className="project-technologies">
-                {selectedProjectData.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
-              </div>
-            </div>
-
-            {/* <div className="project-modal-footer">
-              <span>KHUSHRAJ RANE / SELECTED WORK</span>
-              <span>PROJECT DETAILS</span>
-            </div> */}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
