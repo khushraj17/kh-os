@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import About from "../apps/About/About";
 import Projects from "../apps/Projects/Projects";
 import WallpaperGallery from "../apps/Wallpaper/WallpaperGallery";
+import Skills from "../apps/Skills/Skills";
 
 
 export type AppDefinition = {
@@ -44,12 +45,7 @@ export const apps: AppDefinition[] = [
   {
     id: "skills",
     title: "Skills",
-    content: (
-      <>
-        <h1>Skills</h1>
-        <p>My technical skills and tools.</p>
-      </>
-    ),
+    content: <Skills />,
   },
   {
     id: "resume",
