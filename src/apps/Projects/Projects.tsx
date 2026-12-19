@@ -84,7 +84,7 @@ const projects = [
 function Projects() {
 
   
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
   const selectedProjectData = projects.find(
