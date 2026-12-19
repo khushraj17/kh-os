@@ -69,31 +69,28 @@ function Projects() {
   return (
     <div className="projects-container">
       <header className="projects-header">
-        <div>
-          <span className="projects-eyebrow">PORTFOLIO / WORK</span>
-          <h1>SELECTED PROJECTS</h1>
-          <p>Exploring ideas. Building real-world solutions.</p>
-        </div>
-
-        <div className="projects-count">
-          <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-          <small>/ {String(projects.length).padStart(2, "0")}</small>
-        </div>
+        <h1>
+          PROJECTS
+        </h1>
+        <p>Click on a card to view project details.</p>
       </header>
 
-      <div className="projects-carousel">
+      <div className="projects-carousel"
+      // style={{ width: "100%", height: "560px", position: "relative" }}
+      // 
+      >
     
       <FlexCarousel
         items={carouselItems}
         preset="liquid"
         intro="rise"
-        cardHeight={0.8}
+        cardHeight={0.49}
         gap={16}
         squeeze={0.2}
         focusOnClick
         captions
-        fit="natural"
-        radius={0}
+        fit="landscape"
+        radius={12}
         lensWidth={0.74}
         lensHeight={1.18}
         tilt={62}
@@ -109,11 +106,12 @@ function Projects() {
         captureWheel
         onChange={(index: number) => setActiveIndex(index)}
         onSelect={(index: number) => {
+          console.log("Selected project:", projects[index]?.name);
           setSelectedProject(projects[index]?.id ?? null);
         }}
         style={{
           width: "100%",
-          height: "520px",
+          height: "100%",
           position: "relative",
         }}
       />
@@ -160,10 +158,10 @@ function Projects() {
               </div>
             </div>
 
-            <div className="project-modal-footer">
+            {/* <div className="project-modal-footer">
               <span>KHUSHRAJ RANE / SELECTED WORK</span>
               <span>PROJECT DETAILS</span>
-            </div>
+            </div> */}
           </div>
         </div>
       )}

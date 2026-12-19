@@ -342,7 +342,7 @@ const FlexCarousel = ({
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: true,
       premultipliedAlpha: true,
-      antialias: false,
+      antialias: true,
       depth: false
     });
     const gl = renderer.gl;
