@@ -35,7 +35,7 @@ function Skills() {
           </h1>
 
           <p>
-            A growing toolkit for building software and intelligent systems.
+            A growing toolkit for building software and intelligent systems
           </p>
 
         {/* <span className="skills-count">
