@@ -1,0 +1,131 @@
+
+.terminal-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0b0b0d;
+  color: #E8E8E8;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  box-sizing: border-box;
+}
+
+/* TERMINAL BODY */
+
+.terminal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0b0b0d;
+  cursor: text;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #202020;
+}
+
+.terminal-line,
+.terminal-input-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.terminal-line pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-prompt {
+  flex-shrink: 0;
+  color: #E8E8E8;
+  font-weight: 500;
+}
+
+.terminal-line.output pre {
+  color: #E0E0E0;
+}
+
+.terminal-line.system pre {
+  color: #C8C8C8;
+}
+
+.terminal-line.error pre {
+  color: #FF7777;
+}
+
+.terminal-line.input pre {
+  color: #FFFFFF;
+}
+
+/* INPUT */
+.terminal-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.terminal-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #FFFFFF;
+  font: inherit;
+  caret-color: transparent;
+}
+
+.terminal-block-cursor {
+  position: absolute;
+  top: 2px;
+  width: 7px;
+  height: 14px;
+  background: #E8E8E8;
+  pointer-events: none;
+  animation: terminalBlockBlink 1s steps(2, start) infinite;
+}
+
+@keyframes terminalBlockBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+  .terminal-body {
+    padding: 10px 8px;
+  }
+
+  .terminal-line,
+  .terminal-input-line {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+
+/* Hide scrollbar across browsers */
+.terminal-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.terminal-body::-webkit-scrollbar {
+  display: none;
+}
