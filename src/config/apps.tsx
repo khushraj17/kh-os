@@ -4,6 +4,7 @@ import Projects from "../apps/Projects/Projects";
 import WallpaperGallery from "../apps/Wallpaper/WallpaperGallery";
 import Skills from "../apps/Skills/Skills";
 import Resume from "../apps/Resume/Resume";
+import Contact from "../apps/Contact/Contact";
 
 export type AppDefinition = {
   id: string;
@@ -55,12 +56,7 @@ export const apps: AppDefinition[] = [
   {
     id: "contact",
     title: "Contact",
-    content: (
-      <>
-        <h1>Contact</h1>
-        <p>Let's connect.</p>
-      </>
-    ),
+    content: <Contact />,
   },
   {
     id: "terminal",
