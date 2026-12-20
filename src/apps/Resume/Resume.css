@@ -1,0 +1,154 @@
+
+.resume-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 0px;
+  background: #0B0B0B;
+  color: #F5F3EF;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.resume-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.resume-eyebrow {
+  display: block;
+  color: #C0A878;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.resume-header h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+
+
+
+/* DOWNLOAD BUTTONS */
+
+.resume-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 15px;
+  font-size: 11px;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  border-radius: 5px;
+  transition: 200ms ease;
+}
+
+.resume-download.primary {
+  background: #C0A878;
+  color: #0B0B0B;
+  border: 1px solid #C0A878;
+}
+
+.resume-download.secondary {
+  background: transparent;
+  color: #F5F3EF;
+  border: 1px solid #444;
+}
+
+.resume-download:hover {
+  transform: translateY(-2px);
+}
+
+.resume-download.primary:hover {
+  background: #D4BD91;
+}
+
+.resume-download.secondary:hover {
+  border-color: #C0A878;
+  color: #C0A878;
+}
+
+/* PDF PREVIEW */
+
+.resume-preview {
+  flex: 1;
+  min-height: 520px;
+  width: 100%;
+  overflow: hidden;
+  background: #252525;
+  border: 1px solid #303030;
+  border-radius: 8px;
+}
+
+.resume-preview iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  display: block;
+  border: none;
+  background: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .resume-container {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .resume-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resume-actions {
+    width: 100%;
+  }
+
+  .resume-download {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .resume-container {
+    padding: 14px;
+  }
+
+  .resume-actions {
+    flex-direction: column;
+  }
+
+  .resume-download {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* Hide Resume window scrollbar */
+.resume-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.resume-container::-webkit-scrollbar {
+  display: none;
+}

@@ -3,7 +3,7 @@ import About from "../apps/About/About";
 import Projects from "../apps/Projects/Projects";
 import WallpaperGallery from "../apps/Wallpaper/WallpaperGallery";
 import Skills from "../apps/Skills/Skills";
-
+import Resume from "../apps/Resume/Resume";
 
 export type AppDefinition = {
   id: string;
@@ -50,12 +50,7 @@ export const apps: AppDefinition[] = [
   {
     id: "resume",
     title: "Resume",
-    content: (
-      <>
-        <h1>Resume</h1>
-        <p>My education, experience and career profile.</p>
-      </>
-    ),
+    content: <Resume />,
   },
   {
     id: "contact",
