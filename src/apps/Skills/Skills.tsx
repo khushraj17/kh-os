@@ -6,6 +6,7 @@ import "./Skills.css";
 
 const categories = [
   "All",
+  "GenAI",
   "AI / ML",
   "Frontend",
   "Backend",
@@ -25,15 +26,21 @@ function Skills() {
   return (
     <main className="skills-container">
       <header className="skills-header">
-        <div>
-          <span className="skills-eyebrow">KH//OS — CAPABILITIES</span>
-          <h1>Technical Arsenal</h1>
-          <p>Technologies I use to build and solve problems.</p>
-        </div>
+          {/* <span className="skills-eyebrow">
+            A LITTLE ABOUT MY TOOLKIT
+          </span> */}
 
-        <span className="skills-count">
-          {skills.length.toString().padStart(2, "0")} SKILLS
-        </span>
+          <h1>
+            What I work with
+          </h1>
+
+          <p>
+            A growing toolkit for building software and intelligent systems.
+          </p>
+
+        {/* <span className="skills-count">
+          {String(skills.length).padStart(2, "0")} SKILLS
+        </span> */}
       </header>
 
       <nav className="skills-filters">
@@ -67,11 +74,15 @@ function Skills() {
                 selectedSkill?.name === skill.name ? null : skill
               )
             }
-            style={{ animationDelay: `${index * 60}ms` }}
+            style={{ animationDelay: `${index * 45}ms` }}
           >
             <span className="skill-card-index">
               {String(index + 1).padStart(2, "0")}
             </span>
+
+            <div className="skill-card-icon">
+              <img src={skill.icon} alt="" />
+            </div>
 
             <div className="skill-card-content">
               <h2>{skill.name}</h2>
@@ -82,44 +93,63 @@ function Skills() {
           </button>
         ))}
       </section>
+          {selectedSkill && (
+  <div
+    className="skill-modal-backdrop"
+    onClick={() => setSelectedSkill(null)}
+  >
+    <section
+      className="skill-modal"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <button
+        type="button"
+        className="skill-modal-close"
+        onClick={() => setSelectedSkill(null)}
+      >
+        ×
+      </button>
 
-      {selectedSkill && (
-        <aside className="skill-detail">
-          <button
-            type="button"
-            className="skill-detail-close"
-            onClick={() => setSelectedSkill(null)}
-          >
-            CLOSE ×
-          </button>
+      <div className="skill-modal-header">
+        <div className="skill-modal-icon">
+          <img src={selectedSkill.icon} alt="" />
+        </div>
 
+        <div>
           <span className="skills-eyebrow">
             {selectedSkill.category}
           </span>
-
           <h2>{selectedSkill.name}</h2>
-          <p>{selectedSkill.description}</p>
+          <span className="skill-modal-level">
+            {selectedSkill.level}
+          </span>
+        </div>
+      </div>
 
-          <h3>TECHNOLOGIES</h3>
-          <div className="skill-tags">
-            {selectedSkill.technologies.map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
-          </div>
+      <p className="skill-modal-description">
+        {selectedSkill.description}
+      </p>
 
-          <h3>PROJECTS</h3>
-          <div className="skill-tags">
-            {selectedSkill.projects.map((project) => (
-              <span key={project}>{project}</span>
-            ))}
-          </div>
+      <div className="skill-modal-section">
+        <h3>TECHNOLOGIES</h3>
+        <div className="skill-tags">
+          {selectedSkill.technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+      </div>
 
-          <div className="skill-level">
-            <span>PROFICIENCY</span>
-            <strong>{selectedSkill.level}</strong>
-          </div>
-        </aside>
-      )}
+      <div className="skill-modal-section">
+        <h3>PROJECTS</h3>
+        <div className="skill-tags">
+          {selectedSkill.projects.map((project) => (
+            <span key={project}>{project}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+)}
     </main>
   );
 }
