@@ -104,7 +104,7 @@ function Projects() {
         <h1>
           PROJECTS
         </h1>
-        <p>Click on a card to view project details.</p>
+        <p>Click on a card to view project details</p>
       </header>
 
       <div className="projects-carousel"
