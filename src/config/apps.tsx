@@ -5,6 +5,7 @@ import WallpaperGallery from "../apps/Wallpaper/WallpaperGallery";
 import Skills from "../apps/Skills/Skills";
 import Resume from "../apps/Resume/Resume";
 import Contact from "../apps/Contact/Contact";
+import Terminal from "../apps/Terminal/Terminal";
 
 export type AppDefinition = {
   id: string;
@@ -61,11 +62,6 @@ export const apps: AppDefinition[] = [
   {
     id: "terminal",
     title: "Terminal",
-    content: (
-      <>
-        <h1>Terminal</h1>
-        <p>KH//OS Terminal</p>
-      </>
-    ),
+    content:<Terminal />,
   },
 ];

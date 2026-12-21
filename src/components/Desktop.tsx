@@ -7,6 +7,11 @@ import WindowManager from "./WindowManager";
 import { apps } from "../config/apps";
 import type { AppWindow } from "../types/window";
 
+
+import DesktopNameWidget from "./widget/DesktopNameWidget";
+import DesktopClockWidget from "./widget/DesktopClockWidget";
+import "./widget/DesktopWidget.css";
+
 const desktopItems = [
   { id: "about", label: "About Me", type: "folder" as const },
   { id: "projects", label: "Projects", type: "folder" as const },
@@ -79,10 +84,18 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
 
   window.addEventListener("resize", handleResize);
 
-  return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
-    
+      const [namePosition, setNamePosition] = useState({
+        x: 38,
+        y: window.innerHeight - 170,
+      });
+
+      const [clockPosition, setClockPosition] = useState({
+        x: Math.round(window.innerWidth * 0.40),
+        y: 15,
+      });
     
     const desktopRef = useRef<HTMLElement>(null);
     const dockRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -225,6 +238,30 @@ function Desktop({ onOpenWelcomeGuide }: DesktopProps) {
         />
         ))}
       </div>
+
+      <div className="desktop-widgets">
+  <DesktopNameWidget
+    position={namePosition}
+    onPositionChange={(x, y) => {
+      setNamePosition({ x, y });
+    }}
+    desktopBounds={{
+      width: window.innerWidth,
+      height: window.innerHeight - 64,
+    }}
+  />
+
+  <DesktopClockWidget
+    position={clockPosition}
+    onPositionChange={(x, y) => {
+      setClockPosition({ x, y });
+    }}
+    desktopBounds={{
+      width: window.innerWidth,
+      height: window.innerHeight - 64,
+    }}
+  />
+</div>
 
       <WindowManager
         windows={windows}

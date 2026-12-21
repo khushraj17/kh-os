@@ -1,0 +1,85 @@
+
+/* Common widget styling */
+.desktop-widget {
+  position: absolute;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.desktop-widget:active {
+  cursor: grabbing;
+}
+
+/* Name Widget */
+.name-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  color: #f1f1ed;
+  white-space: nowrap;
+}
+
+.name-widget-label,
+.name-widget-subtitle {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.name-widget h1 {
+  margin: 0;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #f0f0ed;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
+}
+
+.name-widget-subtitle {
+  color: #c0a878;
+  letter-spacing: 4px;
+}
+
+
+
+/* Clock Widget */
+.clock-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  color: #f1f1ed;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.clock-widget-label {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.clock-widget h2 {
+  margin: 0;
+  font-family: "Michroma", sans-serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  color: #f0f0ed;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
+}
+
+.clock-widget-date {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c0a878;
+}
